@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Le Registre des Cas Particuliers</title>
+  <title>Le Registre des Personnalités</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
   <style>
@@ -380,7 +380,7 @@
     const bloc = (titre, contenu, cls = "") => `<section class="${cls}"><h3>${titre}</h3>${contenu}</section>`;
 
     function album() {
-      app.innerHTML = `<h1>Le Registre des Cas Particuliers</h1>
+      app.innerHTML = `<h1>Le Registre des Personnalités</h1>
   <p class="intro">Inventaire officiel des individus à approcher avec précaution. Ouvrez un médaillon pour consulter son dossier.</p>
   <div class="album">${PERSONNAGES.map(p => `<a class="case" href="#${p.id}">${medaillon(p)}<strong>${esc(p.prenom)} ${esc(p.nom)}</strong><span>${esc(p.titre)}</span></a>`).join("")}
   ${`<div class="case vide"><div class="medaillon"><div class="portrait">?</div></div><span>Dossier en attente</span></div>`.repeat(EMPLACEMENTS_VIDES)}</div>`;

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Le Registre des Cas Particuliers</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --fond: #dfe4dc;
+      --fiche: #f3f5ef;
+      --encre: #17291f;
+      --doux: #526158;
+      --laiton: #85661f;
+      --tampon: #9c2b35
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --fond: #10271f;
+        --fiche: #19362b;
+        --encre: #e8eadc;
+        --doux: #a8b7a9;
+        --laiton: #c9a75a;
+        --tampon: #e8868c
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --fond: #10271f;
+      --fiche: #19362b;
+      --encre: #e8eadc;
+      --doux: #a8b7a9;
+      --laiton: #c9a75a;
+      --tampon: #e8868c
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--encre);
+      font: 1.05rem/1.55 "Alegreya Sans", sans-serif
+    }
+
+    main {
+      max-width: 60rem;
+      margin: auto;
+      padding: 2.5rem 1.25rem 4rem
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Bodoni Moda", serif;
+      line-height: 1.1;
+      margin: 0
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      text-align: center
+    }
+
+    .intro {
+      text-align: center;
+      color: var(--doux);
+      margin: .8rem auto 2.5rem;
+      max-width: 34rem
+    }
+
+    a {
+      color: inherit
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--tampon);
+      outline-offset: 4px
+    }
+
+    .album {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+      gap: 2.2rem 1rem;
+      padding: 2rem 0;
+      border-block: 3px double var(--laiton)
+    }
+
+    .case {
+      text-align: center;
+      text-decoration: none
+    }
+
+    .medaillon {
+      width: 8.5rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      margin: 0 auto .7rem;
+      padding: .65rem;
+      position: relative;
+      background: repeating-conic-gradient(var(--laiton) 0 3deg, transparent 3deg 7.5deg);
+      border: 2px solid var(--laiton);
+      transition: transform .25s
+    }
+
+    .portrait {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--fiche) center/cover;
+      border: 2px solid var(--laiton);
+      box-shadow: 0 0 0 4px var(--fond);
+      font: 700 2.2rem "Bodoni Moda", serif
+    }
+
+    a.case:hover .medaillon {
+      transform: rotate(8deg)
+    }
+
+    a.case:hover .portrait {
+      transform: rotate(-8deg)
+    }
+
+    .case strong {
+      display: block;
+      font: 500 1.1rem/1.2 "Bodoni Moda", serif
+    }
+
+    .case span {
+      color: var(--doux);
+      font-size: .95rem
+    }
+
+    .vide .medaillon {
+      background: none;
+      border: 2px dashed var(--doux);
+      opacity: .6
+    }
+
+    .vide .portrait {
+      background: none;
+      border: 0;
+      box-shadow: none;
+      color: var(--doux)
+    }
+
+    .retour {
+      display: inline-block;
+      margin-bottom: 1.5rem
+    }
+
+    .fiche {
+      background: var(--fiche);
+      border: 1px solid var(--laiton);
+      outline: 1px solid var(--laiton);
+      outline-offset: 5px;
+      padding: clamp(1.25rem, 4vw, 3rem)
+    }
+
+    .tete {
+      text-align: center
+    }
+
+    .tete .medaillon {
+      width: 12rem
+    }
+
+    .tete .portrait {
+      box-shadow: 0 0 0 4px var(--fiche);
+      font-size: 3.2rem
+    }
+
+    .tampon {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .15rem .8rem;
+      border: 3px double var(--tampon);
+      color: var(--tampon);
+      font-weight: 700;
+      transform: rotate(-3deg)
+    }
+
+    .desc {
+      max-width: 36rem;
+      margin: 1.5rem auto;
+      text-align: center;
+      font-size: 1.15rem
+    }
+
+    .rubriques {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 0 2.5rem
+    }
+
+    section {
+      border-top: 1px solid var(--laiton);
+      padding: 1.1rem 0
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: .4rem
+    }
+
+    section p,
+    section ul {
+      margin: 0
+    }
+
+    ul {
+      padding-left: 1.1rem
+    }
+
+    .large {
+      grid-column: 1/-1
+    }
+
+    .interdit {
+      border: 3px double var(--tampon);
+      padding: 1.1rem;
+      margin-top: .5rem
+    }
+
+    .interdit h3 {
+      color: var(--tampon)
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main id="app"></main>
+  <script>
+    /* ═══ VOS PERSONNAGES : tout se modifie ici ═══
+       id : unique, sans espaces ni accents
+       image : laisser "" pour afficher les initiales, sinon le chemin d'une image
+       Pour ajouter un personnage, copiez un bloc complet { ... }, */
+    const PERSONNAGES = [
+      {
+        id: "corine-schuchard", prenom: "Corinne", nom: "Schuchard", titre: "Alternance pour tous", image: "", couleur: "#6b2d3c",
+        description: "A la fois gentil et attantive mais aussi agressive et irreponsable",
+        caractere: "Des transitions d'humeur passant de la surexitation à la violence pure et simple. Impose son pouvoir et son autorité aux autres profs",
+        corrompre: "La toucher par les sentiments, mettre des images en début de dossier de production, ne pas utiliser l'IA",
+        interdit: "Se plaindre d'elle ouvertement si elle ne te l'a pas demandé ou alors la décevoir",
+        positifs: ["Faire parti de ses chouchoux est la solution pour réussir MMI", "Peut vous aider à influencer n'apporte qui en MMI mais pas que", "à beaucoup beaucoup beaucoup de contact"],
+        negatifs: ["Annule ses rendez vous.", "N'a pas le temps", "Ne voudra jamais que tu quittes MMI quelque soit la raison"],
+        aime: ["Ses chouchous", "Ses alternants", "Avoir raison", "Les gens extravertis et très introveris", "les gens qui ont des responsabilités"],
+        allies: ["Grégoire", "(Sophie)"],
+        ennemis: ["Bueno", "Gaillard"],
+        deteste: ["Que les gens arrivent en retard", "Les gens qui ne sont pas ses chouchous"]
+      },
+      {
+        id: "gregoire-cliquet", prenom: "Grégoire", nom: "Cliquet", titre: "Poulet frites pour tout le monde", image: "", couleur: "#24506b",
+        description: "Sous ses aires d'ange se cache un être maléfique",
+        caractere: "Vous accueil chaleureusement en vous promettant un poulet frites en CM avant que vous ne compreniez que c'est vous le poulet frites",
+        corrompre: "Le faire rire, beaucoup rire et essayer de créer un lien avec lui, mais même avec ça il faut se méfier, ce n'est pas vous qui le manipuler c'est lui. Ne faites jamais plus que ce qu'il demande. Si vous êtes une minette c'est 2 points bonus.",
+        interdit: "Remettre en question son travail. Si vous n'êtes pas capable de suivre c'est vous et votre organisation le problème",
+        positifs: ["Est pote avec Corinne", "à beaucoup de contact", "Fait de vrais QCM avec l'IA"],
+        negatifs: ["Joue avec vos sentiements", "Vous fait croire qu'il aime votre travail mais vous anéanti sur la note", "Donne des consignes peut claires", "Vous fait croire que tout va bien alors que tout va mal"],
+        aime: ["Le poulet et les frites", "Les minettes","Les gens qui ont des idées original qui sortent du lot", "les gens qui suivent à la lettre les consignes sans plus ni moins"],
+        allies: ["Corinne", "Tremaine", "(Sophie)"],
+        ennemis: ["Bueno", "Gaillard"],
+        deteste: ["Les gens qui font plus que demandé", "L'utilisation de l'IA dans les travaux d'étudiant"]
+      },
+      {
+        id: "francois-gaillard", prenom: "François", nom: "Gaillard", titre: "Elle pue ta bagnole", image: "", couleur: "#7a5416",
+        description: "Un égo surdimensionné qu'il ne faut surtout pas remettre en question",
+        caractere: "Si quelque chose ou quelqu'un s'oppose à lui alors toute la promo subira la colère de Gaillard",
+        corrompre: "Avoir une relation intime, comme Célia à fait... Ou suivre littéralement tous ses conseilles même si c'est de la merde, le faire quand même c'est la bonne note garantie",
+        interdit: "Ne pas connaitre la différence entre un micro statique et dynanmique en deuxième année ...",
+        positifs: ["peut vous aimer"],
+        negatifs: ["tout est toujours mauvais", "à des sauts d'humeur qui peuvent détruire une licence (en terme de note)", "des QCM qui sont des questions ouvertes, très ouvertes"],
+        aime: ["Les gens qui l'écoute", "les personnes qui s'y connaisse"],
+        allies: ["(Bueno)", "((Thirion))"],
+        ennemis: ["Alan", "Corinne"],
+        deteste: ["L'ia", "Se remettre en question"]
+      },
+      {
+        id: "pierre-bueno", prenom: "Pierre", nom: "Bueno", titre: "Dark bueno en approche", image: "", couleur: "#4d3566",
+        description: "Vous êtes plutôt Bueno classique ou Dark Bueno ? Ici vous pourrez gouoter aux deux",
+        caractere: "Un rire diabolique, un grane qui fait fantasmé Axelle et Elena, un ton direct avec les élèves et un orgeuil d'artiste. Il nhésitera pas à se moquer ouvertement de votre travail en public ou non.",
+        corrompre: "Son côté artiste le rend incorruptible, soit il aime votre travail soit il le déteste, il sera franc avec vous. Il vaux mieux utiliser l'IA que de produire un travail sans IA, vous aurez forcément une meilleure note. Il existe qu'un seul moyen pour le corrompre : les beaux dicours. Percez les mystères de l'art oratoir et il sera à votre écoute.",
+        interdit: "Remettre en question ses idées",
+        positifs: ["Il a de l'humour", "Les paroles valent plus que les actes"],
+        negatifs: ["ego"],
+        aime: ["Corriger l'IA, dans la limite des stocks disponibles"],
+        allies: ["(Gaillard)", "(Fontaine)", "(Thirion)", "(Grégoire)"],
+        ennemis: ["Corinne"],
+        deteste: ["Le noir", "Le travail de groupe et sans IA"]
+      },
+      {
+        id: "yoann-fontaine", prenom: "Yoann", nom: "Fontaine", titre: "Tragédienne du quotidien", image: "", couleur: "#4d3566",
+        description: "Une carapasse dur mais que j'essaye de casser progressivement",
+        caractere: "Très sérieux, très droit dans ses projets et ses réalisations, il apprécie énormément l'humour (le temps que c'est fait sérieusement). Derrière son profil calme et serein se cache un homme assoiffé de pouvoir qui n'attend qu'une chose : que ses rites sectaires en BAT 9 fonctionnent sur les élèves.",
+        corrompre: "Suivre les consignes tout en produisant un travail humoristique est la clé du succès. Produisez plus qui n'est demandé et vous serez son élève préféré",
+        interdit: "Oublier de faire sa note d'intention n'est pas une option",
+        positifs: ["Les cours sont clairs"],
+        negatifs: ["Peut vous mettre des tunnels",],
+        aime: ["L'humour", "Le travail sérieux"],
+        allies: ["aucun allié direct", "(Youenn)", "Gaillard"],
+        ennemis: ["aucun"],
+        deteste: ["Les gens qui ne bossent pas",]
+      },
+      {
+        id: "youenn-thirion", prenom: "Youenn", nom: "Thirion", titre: "Kiss or Kill ?", image: "", couleur: "#4d3566",
+        description: "Sous ses aires de faux grand méchant, se cache un être sensible et bienveillant",
+        caractere: "Depuis peu, les étudiants ont trop profité de sa gentillesse, alors il veut se faire parsser pour le méchant de l'histoire mais dès qu'on creuse sa vraie personnalité, son humour et son calme resortent immédiatement",
+        corrompre: "Un travail sérieux avec de l'humour, du respet en vers sa personne et le tour est joué. L'IA n'est qu'une chose existant dans ce monde pour lui, à consommer avec modération, vous pouvez être honnête avec lui mais attention, tout depend ce pour quoi vous l'avez utilisé",
+        interdit: "Se foutre ouvertement de sa gueule et de sa gentillesse",
+        positifs: ["On rigole bien" ],
+        negatifs: ["Il n'a aucun défaut enfin ... Si seulement ... Des soupçons de racismes peuvent ressortir chez lui ..."],
+        aime: ["Les gens qui ont des projets", "Les personnes qui le respectent", "Les gens qui s'interressent à lui et ses projets", "Les personnes qui débattent et échangent avec lui",],
+        allies: ["Corinne", "Gaillard", "Bueno", "Grégoire", "(Fontaine)"],
+        ennemis: ["aucun"],
+        deteste: ["le foutage de gueule"]
+      },
+      {
+        id: "solphie-marchand", prenom: "Sophie", nom: "Marchand", titre: "S'il vous plaît, jeunes gens !", image: "", couleur: "#4d3566",
+        description: "Ne m'a jamais répondu par mail après 3 mails sur 3 mois, et ne connait même pas mon existance, je n'ai donc rien à ajouter sur cette personne",
+        caractere: "",
+        corrompre: "",
+        interdit: "",
+        positifs: [""],
+        negatifs: ["",],
+        aime: [""],
+        allies: ["((Corinne)), ((Grégoire))"],
+        ennemis: [""],
+        deteste: ["",]
+      },
+      {
+        id: "allan-l-estime", prenom: "Alan", nom: "L'estimé", titre: "Kiss or Kill ?", image: "", couleur: "#4d3566",
+        description: "Un cable XLR de 2 m doit avoir autant de place qu'un cable XLR de 6 m dans son coeur, c'est obligatoire",
+        caractere: "Ce qui compte pour lui, c'est une réservation claire, sans emcombre et un matos clean quand on le rend",
+        corrompre: "Soyez gentil, comprehensif et faite une bonne réservation et vous avez tout gagné",
+        interdit: "Réserver un micro perche NTG2 avec un cable XLR ... Vous êtes fou de faire ça",
+        positifs: ["gentil", "accessible", "dévoué", "toujours prêt à aider"],
+        negatifs: ["aigri certains jours"],
+        aime: ["les belles réservations"],
+        allies: ["Thirion"],
+        ennemis: [" ennemi numéro 1 : Gaillard", "Bueno"],
+        deteste: ["Les réservations mals faites",]
+      }
+    ];
+    const EMPLACEMENTS_VIDES = 4; // cases « à venir » dans l’album
+
+    const app = document.getElementById("app");
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const medaillon = p => `<div class="medaillon" aria-hidden="true"><div class="portrait" style="${p.image ? `background-image:url('${esc(p.image)}')` : `background-color:${p.couleur};color:#fff`}">${p.image ? "" : esc(p.prenom[0] + (p.nom[0] || ""))}</div></div>`;
+    const liste = l => `<ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    const bloc = (titre, contenu, cls = "") => `<section class="${cls}"><h3>${titre}</h3>${contenu}</section>`;
+
+    function album() {
+      app.innerHTML = `<h1>Le Registre des Cas Particuliers</h1>
+  <p class="intro">Inventaire officiel des individus à approcher avec précaution. Ouvrez un médaillon pour consulter son dossier.</p>
+  <div class="album">${PERSONNAGES.map(p => `<a class="case" href="#${p.id}">${medaillon(p)}<strong>${esc(p.prenom)} ${esc(p.nom)}</strong><span>${esc(p.titre)}</span></a>`).join("")}
+  ${`<div class="case vide"><div class="medaillon"><div class="portrait">?</div></div><span>Dossier en attente</span></div>`.repeat(EMPLACEMENTS_VIDES)}</div>`;
+    }
+    function fiche(i) {
+      const p = PERSONNAGES[i], n = PERSONNAGES.length;
+      const lien = (q, texte) => `<a href="#${q.id}">${texte} : ${esc(q.prenom)}</a>`;
+      app.innerHTML = `<a class="retour" href="#album">Revenir à l’album</a>
+  <article class="fiche">
+    <div class="tete">${medaillon(p)}<h1>${esc(p.prenom)} ${esc(p.nom)}</h1><div class="tampon">${esc(p.titre)}</div></div>
+    <p class="desc">${esc(p.description)}</p>
+    <div class="rubriques">
+      ${bloc("Caractère", `<p>${esc(p.caractere)}</p>`)}
+      ${bloc("Comment le corrompre", `<p>${esc(p.corrompre)}</p>`)}
+      ${bloc("Ce qu’il aime", liste(p.aime))}
+      ${bloc("Ce qu’il n’aime pas", liste(p.deteste))}
+      ${bloc("Points positifs", liste(p.positifs))}
+      ${bloc("Points négatifs", liste(p.negatifs))}
+      ${bloc("Ses alliés", liste(p.allies))}
+      ${bloc("Ses ennemis", liste(p.ennemis))}
+      ${bloc("À ne faire sous aucun prétexte", `<p>${esc(p.interdit)}</p>`, "large interdit")}
+    </div>
+  </article>
+  <nav>${lien(PERSONNAGES[(i - 1 + n) % n], "Précédent")}${lien(PERSONNAGES[(i + 1) % n], "Suivant")}</nav>`;
+    }
+    function afficher() {
+      const i = PERSONNAGES.findIndex(p => "#" + p.id === location.hash);
+      i < 0 ? album() : fiche(i);
+      scrollTo(0, 0);
+    }
+    addEventListener("hashchange", afficher);
+    afficher();
+  </script>
+</body>
+
+</html>
